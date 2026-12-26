@@ -1,0 +1,5 @@
+streamlit
+pandas
+numpy
+plotly
+pyarrow==15.0.2
