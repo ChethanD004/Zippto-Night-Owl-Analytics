@@ -4,10 +4,6 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 
-# ============================================================
-# ZIPPTO NIGHT OWL - INTERACTIVE ANALYTICS DASHBOARD
-# ============================================================
-
 st.set_page_config(
     page_title="Zippto Night Owl",
     page_icon="🌙",
@@ -20,10 +16,6 @@ ORDERS_FILE = BASE_DIR / "dashboard_orders.csv.gz"
 STORE_FILE = BASE_DIR / "dashboard_store_nights.csv.gz"
 
 NIGHT_BAND = "00:00-03:59 Night"
-
-# ------------------------------------------------------------
-# CITY STANDARDISATION
-# ------------------------------------------------------------
 
 CITY_MAPPING = {
     "mumbai": "Mumbai",
@@ -44,11 +36,6 @@ def standardise_city(value):
 
     cleaned = str(value).strip().lower()
     return CITY_MAPPING.get(cleaned, cleaned.title())
-
-
-# ------------------------------------------------------------
-# LOAD DATA
-# ------------------------------------------------------------
 
 @st.cache_data
 def load_data():
@@ -117,11 +104,6 @@ except Exception as error:
     st.error(f"Data loading error: {error}")
     st.stop()
 
-
-# ------------------------------------------------------------
-# HEADER
-# ------------------------------------------------------------
-
 st.title("🌙 ZIPPTO NIGHT OWL")
 st.subheader("Night Delivery Analytics Dashboard")
 
@@ -131,11 +113,6 @@ st.write(
 )
 
 st.divider()
-
-
-# ------------------------------------------------------------
-# SIDEBAR FILTERS
-# ------------------------------------------------------------
 
 st.sidebar.title("🎛️ Dashboard Controls")
 st.sidebar.write("Choose one option from each dropdown.")
@@ -194,11 +171,6 @@ st.sidebar.divider()
 
 st.sidebar.caption("All dashboard sections update automatically.")
 
-
-# ------------------------------------------------------------
-# APPLY ALL FILTERS
-# ------------------------------------------------------------
-
 filtered = orders.copy()
 
 if selected_city != "All Cities":
@@ -226,12 +198,6 @@ st.info(
     f"Showing {filtered['order_id'].nunique():,} orders "
     f"based on your selections."
 )
-
-
-# ------------------------------------------------------------
-# CITY DATA VALIDATION
-# ------------------------------------------------------------
-
 with st.expander("Check city-wise data availability"):
 
     city_check = (
@@ -248,12 +214,6 @@ with st.expander("Check city-wise data availability"):
         use_container_width=True,
         hide_index=True
     )
-
-
-# ------------------------------------------------------------
-# STORE COST CALCULATION
-# ------------------------------------------------------------
-
 store_filter = store_nights.copy()
 
 if selected_city != "All Cities":
@@ -281,12 +241,6 @@ total_store_cost = (
     store_filter["night_store_cost"].sum()
     if night_selected else 0
 )
-
-
-# ------------------------------------------------------------
-# KPI CALCULATIONS
-# ------------------------------------------------------------
-
 total_orders = filtered["order_id"].nunique()
 total_gmv = filtered["gmv"].sum()
 total_revenue = filtered["net_revenue"].sum()
@@ -334,11 +288,6 @@ else:
     total_contribution = None
     contribution_per_order = None
 
-
-# ------------------------------------------------------------
-# KPI DISPLAY
-# ------------------------------------------------------------
-
 st.header("📊 Business Performance Overview")
 
 c1, c2, c3, c4 = st.columns(4)
@@ -381,11 +330,6 @@ st.metric("Night Store Cost", f"₹{total_store_cost:,.2f}")
 
 st.divider()
 
-
-# ------------------------------------------------------------
-# CITY PERFORMANCE
-# ------------------------------------------------------------
-
 st.header("1. City-wise Performance")
 
 if not filtered.empty:
@@ -420,11 +364,6 @@ else:
     st.warning("No city data available for these filters.")
 
 st.divider()
-
-
-# ------------------------------------------------------------
-# HOUR BAND PERFORMANCE
-# ------------------------------------------------------------
 
 st.header("2. Hour Band Performance")
 
@@ -462,11 +401,6 @@ else:
 
 st.divider()
 
-
-# ------------------------------------------------------------
-# WEEKLY PERFORMANCE
-# ------------------------------------------------------------
-
 st.header("3. Weekly Trends")
 
 if not filtered.empty:
@@ -496,11 +430,6 @@ else:
     st.info("No weekly data available.")
 
 st.divider()
-
-
-# ------------------------------------------------------------
-# EXPERIMENT PERFORMANCE
-# ------------------------------------------------------------
 
 st.header("4. Experiment Group Comparison")
 
@@ -539,11 +468,6 @@ else:
     st.info("No experiment data available.")
 
 st.divider()
-
-
-# ------------------------------------------------------------
-# ORDER SEARCH
-# ------------------------------------------------------------
 
 st.header("5. Order-level Drill-down")
 
@@ -594,11 +518,6 @@ st.dataframe(
 
 st.divider()
 
-
-# ------------------------------------------------------------
-# DOWNLOAD REPORTS
-# ------------------------------------------------------------
-
 st.header("6. Download Reports")
 
 download_col1, download_col2 = st.columns(2)
@@ -622,11 +541,6 @@ with download_col2:
         mime="text/csv",
         use_container_width=True
     )
-
-
-# ------------------------------------------------------------
-# FOOTER
-# ------------------------------------------------------------
 
 st.divider()
 
